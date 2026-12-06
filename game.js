@@ -27,7 +27,7 @@ let level;
 let running = false;
 let paused = false;
 let dropCounter = 0;
-let dropInterval = 850;
+let dropInterval = 600;
 let lastTime = 0;
 
 function makeBoard() {
@@ -86,11 +86,8 @@ function move(dx) {
 
 function softDrop() {
   if (!running || paused) return;
-  if (!collide(piece, 0, 1)) {
-    piece.y++;
-  } else {
-    lockPiece();
-  }
+  if (!collide(piece, 0, 1)) piece.y++;
+  else lockPiece();
 }
 
 function hardDrop() {
@@ -158,7 +155,7 @@ function updateStats() {
   document.getElementById("score").textContent = String(score).padStart(6, "0");
   document.getElementById("lines").textContent = lines;
   document.getElementById("level").textContent = level;
-  dropInterval = Math.max(90, 850 - (level - 1) * 75);
+  dropInterval = Math.max(80, 600 - (level - 1) * 55);
 }
 
 function drawCell(context, x, y, color, size = SIZE) {
