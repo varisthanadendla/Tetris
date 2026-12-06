@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neon Tetris</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <section class="panel side-panel">
+      <div class="brand">
+        <span class="brand-mark">◆</span>
+        <div><strong>NEON</strong><small>TETRIS</small></div>
+      </div>
+      <div class="stat"><span>SCORE</span><strong id="score">000000</strong></div>
+      <div class="stat"><span>LINES</span><strong id="lines">0</strong></div>
+      <div class="stat"><span>LEVEL</span><strong id="level">1</strong></div>
+      <div class="special-card" id="special-card">
+        <span>SPECIAL LEVEL</span>
+        <strong id="special-name">Ready</strong>
+      </div>
+    </section>
+
+    <section class="board-wrap">
+      <canvas id="board" width="300" height="600" aria-label="Tetris game board"></canvas>
+      <div id="overlay" class="overlay">
+        <h1 id="overlay-title">NEON TETRIS</h1>
+        <p id="overlay-text">Clear lines. Survive obstacles.</p>
+        <button id="start-btn">Start Game</button>
+      </div>
+    </section>
+
+    <section class="panel side-panel right-panel">
+      <div class="next-box"><span>NEXT</span><canvas id="next" width="120" height="120"></canvas></div>
+      <div class="controls">
+        <span>CONTROLS</span>
+        <div><kbd>←</kbd><kbd>→</kbd><b>Move</b></div>
+        <div><kbd>↑</kbd><kbd>X</kbd><b>Rotate</b></div>
+        <div><kbd>↓</kbd><b>Soft Drop</b></div>
+        <div><kbd>Space</kbd><b>Hard Drop</b></div>
+        <div><kbd>P</kbd><b>Pause</b></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="mobile-controls">
+    <button data-action="left">←</button>
+    <button data-action="rotate">↻</button>
+    <button data-action="right">→</button>
+    <button data-action="down">↓</button>
+    <button data-action="drop">⤓</button>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
